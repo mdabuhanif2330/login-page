@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>Firebase Login</h2>
+
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="window.location.href='home.html'">Signup</button>
+        <button onclick="window.location.href='home.html'">Login</button>
+
+        <p id="error"></p>
+    </div>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } 
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyD9SwAdF39ppomMuNl2g6pyO1DTGVHH1r0",
+          authDomain: "login-app-749a6.firebaseapp.com",
+          projectId: "login-app-749a6",
+          storageBucket: "login-app-749a6.appspot.com",
+          messagingSenderId: "692775330198",
+          appId: "1:692775330198:web:27fab52d1caada78653db7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Signup
+        window.signup = function() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+            .then(() => {
+                alert("Signup Success 😎");
+            })
+            .catch((error) => {
+                document.getElementById("error").innerText = error.message;
+            });
+        }
+
+        // Login
+        window.login = function() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            signInWithEmailAndPassword(auth, email, password)
+            .then(() => {
+                window.location.href = "home.html";
+            })
+            .catch((error) => {
+                document.getElementById("error").innerText = error.message;
+            });
+        }
+
+    </script>
+
+</body>
+</html>

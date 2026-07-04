@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+    <h1>🎉 Login Success</h1>
+    <h2>Welcome 😎</h2>
+
+    <button onclick="logout()">Logout</button>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyD9SwAdF39ppomMuNl2g6pyO1DTGVHH1r0",
+          authDomain: "login-app-749a6.firebaseapp.com",
+          projectId: "login-app-749a6",
+          storageBucket: "login-app-749a6.appspot.com",
+          messagingSenderId: "692775330198",
+          appId: "1:692775330198:web:27fab52d1caada78653db7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.logout = function() {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+            });
+        }
+
+    </script>
+
+</body>
+</html>
